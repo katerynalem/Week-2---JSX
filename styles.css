@@ -158,6 +158,22 @@ body {
     background-color: #333;
 }
 
+.download-button.tertiary {
+    background-color: transparent;
+    color: #333;
+    border: 1px solid #666;
+}
+
+.download-button.tertiary:hover {
+    background-color: #D8D6CE;
+    color: #333;
+}   
+
+.download-button.tertiary:active {
+    background-color: #D8D6CE;
+    color: #333;
+}
+
 /* -----------------------------------------------------------------------------
    Page label chip — fixed demo banner; centered horizontally at top
    ----------------------------------------------------------------------------- */
