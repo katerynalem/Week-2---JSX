@@ -1,52 +1,72 @@
+/* =============================================================================
+   PRICING CARDS — styles for index.html
+   Order: reset → page shell → layout → card → type → list → buttons → chip
+   ============================================================================= */
+
+/* -----------------------------------------------------------------------------
+   Global reset — consistent box model; strip default margin/padding
+   ----------------------------------------------------------------------------- */
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+    box-sizing: border-box; /* width includes padding + border */
 }
 
+/* -----------------------------------------------------------------------------
+   Page shell — full viewport, centered content, Inter + warm off-white canvas
+   ----------------------------------------------------------------------------- */
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #f7f7f4;
+    background-color: #f7f7f4; /* page background: lighter than cards */
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
-    padding: 20px;
+    min-height: 100vh; /* at least full window height */
+    padding: 20px; /* breathing room on small screens */
 }
 
+/* -----------------------------------------------------------------------------
+   Cards row — horizontal flex; gap = space between cards (24px)
+   ----------------------------------------------------------------------------- */
 .cards-container {
     display: flex;
     flex-direction: row;
     gap: 24px;
-    flex-wrap: nowrap;
+    flex-wrap: nowrap; /* keep two cards on one row at desktop width */
     justify-content: center;
-    align-items: flex-start;
+    align-items: flex-start; /* cards align to top if heights differ */
 }
 
+/* -----------------------------------------------------------------------------
+   Card surface — fixed width column; min-height keeps tiers visually even
+   ----------------------------------------------------------------------------- */
 .card {
     display: flex;
-    flex-direction: column;
+    flex-direction: column; /* stack: top block, then button at bottom */
     min-height: 380px;
-    background-color: #f2f1ed;
+    background-color: #f2f1ed; /* card fill: slightly darker than page */
     border-radius: 4px;
     padding: 16px;
     width: 320px;
-    flex-shrink: 0;
+    flex-shrink: 0; /* don't squash card width when space is tight */
 }
 
+/* Upper content stack only (title, price, features) — no button here */
 .card-top {
     display: flex;
     flex-direction: column;
 }
 
+/* Tier name — largest text in card header */
 .card-title {
     font-size: 22px;
     line-height: 28px;
     font-weight: 400;
-    color: #26251e;
+    color: #26251e; /* near-black warm neutral */
     margin-bottom: 8px;
 }
 
+/* Price line — muted; inline-flex aligns amount + "/mo." on baseline */
 .card-price {
     font-size: 20px;
     color: rgba(38, 37, 30, 0.5);
@@ -61,20 +81,23 @@ body {
 }
 
 .card-price-period {
-    font-size: 14px;
+    font-size: 14px; /* smaller suffix next to amount */
     color: rgba(38, 37, 30, 0.5);
 }
 
+/* Space below feature block before the button area */
 .card-content {
     margin-bottom: 32px;
 }
 
+/* "Includes:" / "Everything in Hobby, plus:" — secondary label */
 .includes-text {
     font-size: 16px;
     color: rgba(38, 37, 30, 0.5);
     margin: 16px 0px;
 }
 
+/* Remove default bullets; spacing controlled per row in li */
 .features-list {
     list-style: none;
     padding: 0;
@@ -82,12 +105,13 @@ body {
 
 .features-list li {
     display: flex;
-    align-items: center;
+    align-items: center; /* checkmark vertically centered to text */
     margin-bottom: 8px;
     font-size: 16px;
     color: #26251e;
 }
 
+/* Check character before each feature — not an image icon */
 .checkmark {
     color: #26251e;
     font-size: 14px;
@@ -95,12 +119,15 @@ body {
     font-weight: 400;
 }
 
+/* -----------------------------------------------------------------------------
+   CTA buttons — pill shape; margin-top: auto pins button to card bottom
+   ----------------------------------------------------------------------------- */
 .download-button {
     margin-top: auto;
     width: fit-content;
-    background-color: #e6e5e0;
+    background-color: #e6e5e0; /* default / secondary fill */
     border: none;
-    border-radius: 999px;
+    border-radius: 999px; /* fully rounded ends = pill */
     padding: 14px 24px;
     font-size: 16px;
     font-weight: 500;
@@ -117,6 +144,7 @@ body {
     background-color: #D8D6CE;
 }
 
+/* Primary variant — dark fill for main conversion action */
 .download-button.primary {
     background-color: #111;
     color: #fff;
@@ -130,19 +158,22 @@ body {
     background-color: #333;
 }
 
+/* -----------------------------------------------------------------------------
+   Page label chip — fixed demo banner; centered horizontally at top
+   ----------------------------------------------------------------------------- */
 .page-label {
     position: fixed;
     top: 16px;
     left: 50%;
-    transform: translateX(-50%);
+    transform: translateX(-50%); /* true horizontal center */
     font-size: 14px;
     color: #666;
     background: #fff;
     padding: 8px 16px;
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .page-label strong {
-    color: #333;
+    color: #333; /* slightly stronger than body text in chip */
 }
