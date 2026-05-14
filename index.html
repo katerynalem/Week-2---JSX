@@ -1,26 +1,49 @@
 <!DOCTYPE html>
+<!-- HTML5 doctype: standards mode in browsers -->
 <html lang="en">
+<!-- lang: screen readers + typography; "en" = English copy -->
+
 <head>
+    <!-- Head: invisible setup (tab title, fonts, styles). Nothing renders here. -->
     <meta charset="UTF-8">
+    <!-- UTF-8: full character set for symbols and copy -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Mobile: page width matches device; no forced zoom -->
     <title>Pricing Plans — HTML version</title>
+    <!-- Browser tab label only (not the on-page headline) -->
+
+    <!-- Fonts: preconnect speeds up Google Fonts before the stylesheet loads -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <!-- Local file: layout, colors, components (see styles.css) -->
 </head>
+
 <body>
+    <!-- ===== Visible page: static pricing comparison ===== -->
+
+    <!-- Demo chip: fixed top-center; labels this file as HTML reference, not React -->
     <p class="page-label"><strong>HTML version</strong> — static markup</p>
+
+    <!-- Row wrapper: horizontal flex of pricing cards (see .cards-container in CSS) -->
     <div class="cards-container">
+
+        <!-- —— Card: Hobby tier — title, price, features, secondary CTA —— -->
         <div class="card">
+            <!-- Upper stack: grows with content; button sits at card bottom via flex -->
             <div class="card-top">
                 <h3 class="card-title">Hobby</h3>
+                <!-- Tier name: primary heading inside the card -->
                 <p class="card-price">
                     <span class="card-price-amount">Free</span>
+                    <!-- Pro card adds .card-price-period for "/mo." -->
                 </p>
                 <div class="card-content">
+                    <!-- Block: label + feature list (spacing before CTA is in CSS) -->
                     <p class="includes-text">Includes:</p>
                     <ul class="features-list">
+                        <!-- List is styled as rows: check glyph + line of copy -->
                         <li>
                             <span class="checkmark">✓</span>
                             No credit card required
@@ -37,13 +60,17 @@
                 </div>
             </div>
             <button class="download-button secondary">Download</button>
+            <!-- secondary: light pill style in CSS -->
         </div>
+
+        <!-- —— Card: Pro tier — same structure; price has amount + period —— -->
         <div class="card">
             <div class="card-top">
                 <h3 class="card-title">Pro</h3>
                 <p class="card-price">
                     <span class="card-price-amount">$20</span>
                     <span class="card-price-period">/mo.</span>
+                    <!-- Two spans: large amount + smaller suffix, baseline-aligned -->
                 </p>
                 <div class="card-content">
                     <p class="includes-text">Everything in Hobby, plus:</p>
@@ -68,6 +95,7 @@
                 </div>
             </div>
             <button class="download-button primary">Get Pro</button>
+            <!-- primary: dark filled CTA in CSS -->
         </div>
     </div>
 </body>
